@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LensCraft Photography</title>
+<title>SK LensCraft | Photography Studio</title>
 
 <style>
 * {
@@ -20,7 +20,12 @@ body {
     color: white;
 }
 
-/* NAVBAR */
+:root {
+    --gold: #d4a44c;
+    --dark: #111;
+    --light: #ccc;
+}
+
 header {
     display: flex;
     justify-content: space-between;
@@ -38,26 +43,33 @@ header {
 }
 
 .logo span {
-    color: #d4a44c;
+    color: var(--gold);
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin-left: 25px;
-    transition: 0.3s;
+    margin-left: 22px;
+    transition: .3s;
 }
 
 nav a:hover {
-    color: #d4a44c;
+    color: var(--gold);
 }
 
-/* HERO SECTION */
+.menu-btn {
+    display: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* HERO */
+
 .hero {
-    height: 90vh;
+    min-height: 90vh;
     background: linear-gradient(
-        rgba(0,0,0,0.4),
-        rgba(0,0,0,0.6)
+        rgba(0,0,0,.4),
+        rgba(0,0,0,.65)
     ),
     url("https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1600");
     background-size: cover;
@@ -67,8 +79,8 @@ nav a:hover {
     padding: 8%;
 }
 
-.hero-content p {
-    color: #d4a44c;
+.hero p {
+    color: var(--gold);
     letter-spacing: 4px;
 }
 
@@ -79,14 +91,16 @@ nav a:hover {
 
 .btn {
     display: inline-block;
-    background: #d4a44c;
+    background: var(--gold);
     color: black;
-    padding: 15px 30px;
-    text-decoration: none;
-    margin-top: 20px;
+    padding: 15px 28px;
+    border: none;
     border-radius: 5px;
+    text-decoration: none;
     font-weight: bold;
-    transition: 0.3s;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: .3s;
 }
 
 .btn:hover {
@@ -94,29 +108,60 @@ nav a:hover {
     transform: translateY(-3px);
 }
 
-/* ABOUT */
-.about {
+/* GENERAL SECTIONS */
+
+section:not(.hero) {
     padding: 80px 8%;
     text-align: center;
 }
 
-.about h2, .gallery h2,
-.services h2, .contact h2 {
-    font-size: 38px;
+h2 {
+    font-size: 36px;
     margin-bottom: 30px;
 }
 
-.about p {
+.section-text {
+    color: var(--light);
+    line-height: 1.8;
     max-width: 750px;
     margin: auto;
-    line-height: 1.8;
-    color: #ccc;
 }
 
-/* GALLERY */
-.gallery {
-    padding: 80px 8%;
-    text-align: center;
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    background: #1a1a1a;
+}
+
+.stat-box h3 {
+    color: var(--gold);
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+/* GALLERY FILTER */
+
+.filters {
+    margin-bottom: 30px;
+}
+
+.filters button {
+    background: #252525;
+    border: 1px solid var(--gold);
+    color: white;
+    padding: 10px 20px;
+    margin: 5px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.filters button.active,
+.filters button:hover {
+    background: var(--gold);
+    color: black;
 }
 
 .gallery-container {
@@ -125,105 +170,227 @@ nav a:hover {
     gap: 20px;
 }
 
-.gallery-container img {
-    width: 100%;
-    height: 300px;
-    object-fit: cover;
+.gallery-item {
+    position: relative;
+    overflow: hidden;
     border-radius: 8px;
-    cursor: pointer;
-    transition: 0.4s;
 }
 
-.gallery-container img:hover {
-    transform: scale(1.04);
+.gallery-item img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+.gallery-item.hide {
+    display: none;
+}
+
+/* LIGHTBOX */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(0,0,0,.95);
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.lightbox.show {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    font-size: 40px;
+    cursor: pointer;
+    color: white;
 }
 
 /* SERVICES */
-.services {
-    padding: 80px 8%;
-    text-align: center;
-}
 
 .service-container {
     display: flex;
     justify-content: center;
-    flex-wrap: wrap;
     gap: 25px;
+    flex-wrap: wrap;
 }
 
 .service-box {
     background: #222;
-    padding: 40px 25px;
-    width: 260px;
+    padding: 35px;
     border-radius: 10px;
-    transition: 0.3s;
+    width: 260px;
+    transition: .3s;
 }
 
 .service-box:hover {
-    background: #333;
     transform: translateY(-8px);
+    background: #333;
 }
 
 .service-box .emoji {
     font-size: 45px;
+    margin-bottom: 15px;
 }
 
-.service-box h3 {
-    margin-top: 20px;
+.service-box p {
+    color: var(--light);
+    margin-top: 12px;
+    line-height: 1.5;
 }
 
-/* CONTACT */
-.contact {
-    padding: 80px 8%;
-    text-align: center;
+/* BOOKING */
+
+.booking {
     background: #1b1b1b;
 }
 
+.booking-form {
+    max-width: 600px;
+    margin: auto;
+    display: grid;
+    gap: 15px;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+    width: 100%;
+    padding: 15px;
+    background: #292929;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.booking-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* REVIEWS */
+
+.review-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.review {
+    background: #222;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.review .stars {
+    color: var(--gold);
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.review p {
+    color: var(--light);
+    line-height: 1.6;
+}
+
+.review h3 {
+    margin-top: 15px;
+}
+
+/* CONTACT */
+
+.contact {
+    background: #1a1a1a;
+}
+
 .contact p {
-    color: #ccc;
+    color: var(--light);
     line-height: 2;
 }
 
 /* FOOTER */
+
 footer {
-    background: #080808;
     text-align: center;
     padding: 25px;
+    background: #080808;
     color: #aaa;
 }
 
-/* MOBILE RESPONSIVE */
+/* MOBILE */
+
 @media(max-width: 768px) {
     header {
-        flex-direction: column;
-        gap: 20px;
+        padding: 20px 6%;
+    }
+
+    .menu-btn {
+        display: block;
     }
 
     nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #171717;
+        padding: 20px;
         text-align: center;
     }
 
+    nav.show {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+
     nav a {
-        margin: 8px;
-        display: inline-block;
+        margin: 0;
     }
 
     .hero h1 {
-        font-size: 42px;
+        font-size: 43px;
     }
 
-    .gallery-container {
+    .gallery-container,
+    .review-container {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
     }
 }
 
 @media(max-width: 480px) {
-    .gallery-container {
+    .gallery-container,
+    .review-container {
         grid-template-columns: 1fr;
     }
 
     .hero h1 {
-        font-size: 36px;
+        font-size: 35px;
     }
 }
 </style>
@@ -231,67 +398,116 @@ footer {
 
 <body>
 
-<!-- NAVIGATION -->
-<header>
-    <div class="logo">LensCraft<span>.</span></div>
+<!-- NAVBAR -->
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#services">Services</a>
-        <a href="#contact">Contact</a>
+<header>
+    <div class="logo">SK LensCraft<span>.</span></div>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#gallery" onclick="closeMenu()">Gallery</a>
+        <a href="#services" onclick="closeMenu()">Services</a>
+        <a href="#booking" onclick="closeMenu()">Booking</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
     </nav>
 </header>
 
-<!-- HOME -->
+<!-- HERO -->
+
 <section class="hero" id="home">
-    <div class="hero-content">
+    <div>
         <p>CAPTURING MOMENTS, CREATING MEMORIES</p>
-
         <h1>Every Picture<br>Tells A Story.</h1>
-
         <a href="#gallery" class="btn">Explore Gallery</a>
     </div>
 </section>
 
 <!-- ABOUT -->
-<section class="about" id="about">
+
+<section id="about">
     <h2>About Our Studio</h2>
 
-    <p>
-        Welcome to LensCraft Photography.
+    <p class="section-text">
+        Welcome to SK LensCraft Photography.
         We capture beautiful moments and transform
-        them into timeless memories.
-        From weddings to portraits, every photograph
-        tells a unique story. Our passion is to capture
-        your special moments with creativity and love.
+        them into timeless memories. Our passion is
+        photography and creating unforgettable stories.
     </p>
 </section>
 
+<!-- STATISTICS -->
+
+<section class="stats">
+    <div class="stat-box">
+        <h3 class="counter" data-target="500">0</h3>
+        <p>Happy Clients</p>
+    </div>
+
+    <div class="stat-box">
+        <h3 class="counter" data-target="800">0</h3>
+        <p>Projects Completed</p>
+    </div>
+
+    <div class="stat-box">
+        <h3 class="counter" data-target="5">0</h3>
+        <p>Years Experience</p>
+    </div>
+</section>
+
 <!-- GALLERY -->
-<section class="gallery" id="gallery">
-    <h2>Our Photography</h2>
+
+<section id="gallery">
+    <h2>Our Photography Gallery</h2>
+
+    <div class="filters">
+        <button class="active" onclick="filterGallery('all',this)">All</button>
+        <button onclick="filterGallery('wedding',this)">Wedding</button>
+        <button onclick="filterGallery('portrait',this)">Portrait</button>
+        <button onclick="filterGallery('nature',this)">Nature</button>
+    </div>
 
     <div class="gallery-container">
 
-        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600" alt="Wedding Photography">
+        <div class="gallery-item" data-category="wedding">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700" alt="Wedding">
+        </div>
 
-        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600" alt="Portrait Photography">
+        <div class="gallery-item" data-category="portrait">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=700" alt="Portrait">
+        </div>
 
-        <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=600" alt="Nature Photography">
+        <div class="gallery-item" data-category="nature">
+            <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700" alt="Nature">
+        </div>
 
-        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600" alt="Landscape Photography">
+        <div class="gallery-item" data-category="nature">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700" alt="Landscape">
+        </div>
 
-        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600" alt="Wedding Couple">
+        <div class="gallery-item" data-category="wedding">
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700" alt="Wedding couple">
+        </div>
 
-        <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=600" alt="Camera Photography">
+        <div class="gallery-item" data-category="portrait">
+            <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=700" alt="Photography">
+        </div>
 
     </div>
 </section>
 
+<!-- LIGHTBOX -->
+
+<div class="lightbox" id="lightbox">
+    <span class="close" onclick="closeLightbox()">×</span>
+    <img id="lightboxImage" src="" alt="Full size photograph">
+</div>
+
 <!-- SERVICES -->
-<section class="services" id="services">
+
+<section id="services">
     <h2>Our Services</h2>
 
     <div class="service-container">
@@ -305,7 +521,7 @@ footer {
         <div class="service-box">
             <div class="emoji">💍</div>
             <h3>Wedding Photography</h3>
-            <p>Capturing your special wedding moments.</p>
+            <p>Capturing your unforgettable wedding moments.</p>
         </div>
 
         <div class="service-box">
@@ -317,7 +533,78 @@ footer {
     </div>
 </section>
 
+<!-- BOOKING FORM -->
+
+<section class="booking" id="booking">
+    <h2>Book Your Photography Session</h2>
+
+    <p class="section-text">
+        Fill in your details. We will contact you soon!
+    </p>
+
+    <form class="booking-form" id="bookingForm">
+
+        <input type="text" id="name"
+            placeholder="Your Full Name" required>
+
+        <input type="tel" id="phone"
+            placeholder="Your Phone Number"
+            pattern="[0-9]{10}" maxlength="10" required>
+
+        <select id="event" required>
+            <option value="">Select Event Type</option>
+            <option>Wedding Photography</option>
+            <option>Portrait Photography</option>
+            <option>Nature Photography</option>
+            <option>Birthday Photography</option>
+            <option>Other</option>
+        </select>
+
+        <input type="date" id="date" required>
+
+        <textarea id="message"
+            placeholder="Additional Details"></textarea>
+
+        <button type="submit" class="btn">
+            Submit Booking
+        </button>
+
+    </form>
+</section>
+
+<!-- REVIEWS -->
+
+<section id="reviews">
+    <h2>Customer Reviews</h2>
+
+    <div class="review-container">
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>"Amazing photography! Every picture
+            was beautiful and memorable."</p>
+            <h3>Happy Customer</h3>
+        </div>
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>"Very professional service and
+            excellent photo quality."</p>
+            <h3>Happy Customer</h3>
+        </div>
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>"They captured our special moments
+            perfectly. Highly recommended!"</p>
+            <h3>Happy Customer</h3>
+        </div>
+
+    </div>
+</section>
+
 <!-- CONTACT -->
+
 <section class="contact" id="contact">
     <h2>Let's Capture Your Moments</h2>
 
@@ -326,31 +613,148 @@ footer {
         Contact us today!
     </p>
 
-    <!-- Replace with your WhatsApp number -->
     <a href="https://wa.me/919876543210"
        class="btn" target="_blank">
-       Contact Us on WhatsApp
+       Contact on WhatsApp
     </a>
 </section>
 
 <!-- FOOTER -->
+
 <footer>
-    <p>© 2026 LensCraft Photography. All Rights Reserved.</p>
+    <p>© 2026 SK LensCraft Photography. All Rights Reserved.</p>
 </footer>
 
-<!-- JAVASCRIPT -->
 <script>
-const images = document.querySelectorAll(
-    ".gallery-container img"
-);
 
-images.forEach(function(image) {
-    image.addEventListener("click", function() {
-        window.open(image.src, "_blank");
+// MOBILE MENU
+
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("show");
+}
+
+function closeMenu() {
+    document.getElementById("navbar").classList.remove("show");
+}
+
+// GALLERY FILTER
+
+function filterGallery(category, button) {
+    const items = document.querySelectorAll(".gallery-item");
+
+    document.querySelectorAll(".filters button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    items.forEach(item => {
+        if (category === "all" ||
+            item.dataset.category === category) {
+            item.classList.remove("hide");
+        } else {
+            item.classList.add("hide");
+        }
+    });
+}
+
+// LIGHTBOX
+
+const galleryImages = document.querySelectorAll(".gallery-item img");
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+
+galleryImages.forEach(img => {
+    img.addEventListener("click", () => {
+        lightboxImage.src = img.src;
+        lightbox.classList.add("show");
     });
 });
 
-console.log("LensCraft Photography Website Loaded!");
+function closeLightbox() {
+    lightbox.classList.remove("show");
+}
+
+lightbox.addEventListener("click", event => {
+    if (event.target === lightbox) {
+        closeLightbox();
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeLightbox();
+    }
+});
+
+// ANIMATED COUNTERS
+
+const counters = document.querySelectorAll(".counter");
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting &&
+            !entry.target.dataset.animated) {
+
+            const counter = entry.target;
+            const target = Number(counter.dataset.target);
+            const duration = 1500;
+            const startTime = performance.now();
+
+            counter.dataset.animated = "true";
+
+            function updateCounter(time) {
+                const progress = Math.min(
+                    (time - startTime) / duration, 1
+                );
+
+                counter.textContent =
+                    Math.floor(progress * target) + "+";
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                }
+            }
+
+            requestAnimationFrame(updateCounter);
+        }
+    });
+}, { threshold: 0.5 });
+
+counters.forEach(counter => observer.observe(counter));
+
+// BOOKING FORM - WHATSAPP
+
+document.getElementById("bookingForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const eventType = document.getElementById("event").value;
+    const date = document.getElementById("date").value;
+    const message = document.getElementById("message").value.trim();
+
+    // CHANGE THIS TO YOUR REAL WHATSAPP NUMBER
+    const whatsappNumber = "919876543210";
+
+    const bookingDetails =
+        "Hello LensCraft Photography!%0A%0A" +
+        "Name: " + encodeURIComponent(name) + "%0A" +
+        "Phone: " + encodeURIComponent(phone) + "%0A" +
+        "Event: " + encodeURIComponent(eventType) + "%0A" +
+        "Date: " + encodeURIComponent(date) + "%0A" +
+        "Details: " + encodeURIComponent(message);
+
+    const whatsappURL =
+        "https://wa.me/" + whatsappNumber +
+        "?text=" + bookingDetails;
+
+    window.open(whatsappURL, "_blank");
+});
+
+console.log("LensCraft Photography Website Ready!");
+
 </script>
 
 </body>
